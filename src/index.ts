@@ -1,4 +1,7 @@
 // CSV Writer Project
+// - npm install -D @types/node
+
+import { appendFileSync } from "fs";
 
 interface Payment {
   id: number;
@@ -16,6 +19,13 @@ class CSVWriter {
   }
   // properties
   private csv: string;
+
+  // writing/saving a file
+  save(filename: string): void {
+    appendFileSync(filename, this.csv);
+    this.csv = "\n";
+    console.log(`file saved to ${filename}`);
+  }
   // methods
   addRows(values: Payment[]): void {
     let rows = values.map((v) => this.formatRow(v));
@@ -37,3 +47,5 @@ writer.addRows([
   { id: 1, amount: 50, to: "yoshi", notes: "for design work" },
   { id: 2, amount: 100, to: "mario", notes: "for dev work" },
 ]);
+
+writer.save("./data/payments.csv");
